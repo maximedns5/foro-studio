@@ -1,26 +1,108 @@
 @import "tailwindcss";
 
+/* ─── Light mode ─────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg:       #f5f4f0;
+  --surface:  #f0efe9;
+  --surface2: #ffffff;
+  --fg:       #1a1916;
+  --muted:    #6b6a66;
+  --primary:  #1a1916;
+  --accent:   #c8a96e;
+  --brd:      rgba(26,25,22,.10);
+  --div:      rgba(26,25,22,.07);
+  --input-bg: #ffffff;
 }
 
+/* ─── Dark mode ──────────────────────────────────────────── */
+[data-theme="dark"] {
+  --bg:       #111010;
+  --surface:  #181716;
+  --surface2: #1e1d1b;
+  --fg:       #e8e6e1;
+  --muted:    #7a7874;
+  --primary:  #e8e6e1;
+  --accent:   #c8a96e;
+  --brd:      rgba(232,230,225,.10);
+  --div:      rgba(232,230,225,.07);
+  --input-bg: #1e1d1b;
+}
+
+/* ─── Tailwind v4 aliases ────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg:       var(--bg);
+  --color-surface:  var(--surface);
+  --color-surface2: var(--surface2);
+  --color-fg:       var(--fg);
+  --color-muted:    var(--muted);
+  --color-primary:  var(--primary);
+  --color-accent:   var(--accent);
+
+  --font-display: "Boska", Georgia, serif;
+  --font-sans:    "Satoshi", -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ─── Base ───────────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Satoshi", -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color .3s ease, color .3s ease;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Boska", Georgia, serif;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; }
+ul { list-style: none; padding: 0; margin: 0; }
+img { display: block; max-width: 100%; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ─── Nav hover links ────────────────────────────────────── */
+.nav-link {
+  color: var(--muted);
+  transition: color .15s ease;
 }
+.nav-link:hover, .nav-link:focus-visible { color: var(--fg); }
+
+.footer-link {
+  color: var(--muted);
+  transition: color .15s ease;
+  font-size: var(--text-sm, .875rem);
+}
+.footer-link:hover, .footer-link:focus-visible { color: var(--fg); }
+
+/* ─── Marquee ────────────────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 32s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+
+/* ─── Pop keyframe for form confirmation ─────────────────── */
+@keyframes pop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.animate-pop { animation: pop .45s cubic-bezier(.175,.885,.32,1.275); }
